@@ -1,7 +1,6 @@
 # Kuramoto – wann laufen viele Oszillatoren im Takt – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-kuramoto-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-kuramoto-demo.streamlit.app/)**
 
 Teil der Linie **Dynamische Systeme** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“: gekoppelte Oszillatoren. Die frühen Demos der Linie haben eine oder wenige Zustandsgrößen; hier ist die Frage, wie viele von vielen Oszillatoren mitmachen müssen, damit ein Kollektiv entsteht. Dort erzeugt eine Regel Unordnung ([Chaos messen](https://github.com/sebastian-hanisch/lyapunov-chaos-demo)), hier erzeugt eine Kopplung Ordnung aus Unterschieden. Verwandt sind [Verzögerung und Hopf-Grenze](https://github.com/sebastian-hanisch/verzoegerung-hopf-demo) (Hopf-Instabilität eines einzelnen Fixpunkts) und [Kipppunkt (Bifurkation)](https://github.com/sebastian-hanisch/kipppunkt-bifurkation-demo) (Hysterese bei einer Größe).
 
