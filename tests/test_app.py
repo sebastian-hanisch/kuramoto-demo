@@ -58,7 +58,7 @@ def test_jedes_preset_zeigt_seine_hauptaussage_in_der_app():
     import kur_constants as C
 
     erwartet = {
-        "Über der Schwelle (Voreinstellung)": ["gegen Theorie 0,577", "verriegelt bei φ* = 0,4482 rad"],
+        "Über der Schwelle (Voreinstellung)": ["gegen Theorie 0,577", "phase-locked bei φ* = 0,4482 rad"],
         "Von Hand": ["r = cos(φ*/2) = 0,966", "gegen Theorie 0,408"],
         "Unter der Schwelle": ["kein Gleichtakt in der Theorie (r = 0)", "|Δω| = 1,30 ≤ K = 1,50"],
         "Gauß": ["gegen Theorie 0,870", "Gauß, K_c = 1,596", "Erster K-Wert mit r > 0,1: 1,75"],

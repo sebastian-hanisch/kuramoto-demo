@@ -19,13 +19,13 @@ def _zwei(dw, k, ver, phi=float("nan"), r=float("nan"), per_f=float("nan"), per_
 def test_verdikt_zwei_verriegelt_mit_winkel_und_r():
     kind, text = E.verdict_zwei(_zwei(1.2, 2.4, True, math.pi / 6, math.cos(math.pi / 12)))
     assert kind == "success"
-    assert "|Δω| = 1,20 ≤ K = 2,40: verriegelt bei φ* = 0,5236 rad (0,167·π), r = cos(φ*/2) = 0,966." in text
+    assert "|Δω| = 1,20 ≤ K = 2,40: phase-locked bei φ* = 0,5236 rad (0,167·π), r = cos(φ*/2) = 0,966." in text
 
 
 def test_verdikt_zwei_wandernd_mit_formel_und_integration():
     kind, text = E.verdict_zwei(_zwei(2.0, 1.0, False, per_f=3.6276, per_g=3.62761))
     assert kind == "warning"
-    assert "|Δω| = 2,00 > K = 1,00: wandernd, nicht verriegelt" in text and "= 3,628 (Integration: 3,628)" in text and "r schwankt zwischen 0 und 1" in text
+    assert "|Δω| = 2,00 > K = 1,00: driftend, nicht phase-locked" in text and "= 3,628 (Integration: 3,628)" in text and "r schwankt zwischen 0 und 1" in text
     kind, text = E.verdict_zwei(_zwei(2.0, 1.0, False, per_f=3.6276))
     assert "Integration" not in text
 

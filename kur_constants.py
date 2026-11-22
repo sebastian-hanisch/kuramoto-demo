@@ -56,7 +56,7 @@ PRESETS = {
 }
 PRESET_HELP = {
     "Über der Schwelle (Voreinstellung)": "K = 3,0 liegt über der Kopplungsschwelle K_c = 2 der Lorentz-Verteilung: der Ordnungsparameter ist r = √(1 − 2/K) = 0,577 (Theorie für unendlich viele Oszillatoren).",
-    "Von Hand": "Δω = 1,2 und K = 2,4: dasselbe Verhältnis wie das Handbeispiel Δω = 1, K = 2. Zwei Oszillatoren verriegeln bei φ = π/6, r = cos(π/12) = 0,966.",
+    "Von Hand": "Δω = 1,2 und K = 2,4: dasselbe Verhältnis wie das Handbeispiel Δω = 1, K = 2. Zwei Oszillatoren sind phase-locked bei φ = π/6, r = cos(π/12) = 0,966.",
     "Unter der Schwelle": "K = 1,5 liegt unter K_c = 2 (Lorentz) und unter 1,596 (Gauß): kein Gleichtakt, r bleibt von der Ordnung 1/√N.",
     "Gauß": "Gauß-Verteilung mit Standardabweichung 1, K = 2,5: die Schwelle ist K_c = 2·√(2/π) = 1,596, r folgt der Selbstkonsistenzgleichung.",
     "Dreier-Kopplung": "K₂ = 3,0: Experiment 6 zeigt den Sprung beim Hinaufdrehen und das Bestehenbleiben beim Rückweg (Hysterese).",

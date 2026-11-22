@@ -2,7 +2,7 @@
 Sebastian Hanisch - Operations Research und Machine Learning
 
 Gekoppelte Oszillatoren (alle mit allen): zwei Oszillatoren von Hand, der Ordnungsparameter r gegen die Theorie (Lorentz, Gauß), die Schwelle K_c,
-die Endlichkeit von N, der Zeitverlauf gegen die geschlossene Lösung und als Tab eine Dreier-Kopplung mit Hysterese. Aufbau nach DEMO-PLAYBOOK §2.
+der Finite-Size-Effekt (endliches N), der Zeitverlauf gegen die geschlossene Lösung und als Tab eine Dreier-Kopplung mit Hysterese. Aufbau nach DEMO-PLAYBOOK §2.
 
 Lauffähig mit: streamlit run app.py
 """
@@ -83,7 +83,7 @@ $K_c = 2/(\\pi g(0))$ mit der Dichte $g$ der Eigenfrequenzen, bei der Lorentz-Ve
 mit den Formeln für große $N$ überein; unter $K_c$ ist $r$ kein Nullwert, sondern von der Ordnung $1/\\sqrt{N}$. Der Tab am Ende zeigt in einem eigenen Modell
 (Dreier-Kopplung) einen Sprung beim Hinaufdrehen und eine Hysterese beim Rückweg. Alles gilt in diesem Modell: alle mit allen, Kopplung $K/N$, $N$ Quantile der Verteilung.
 
-Weiter unten: sechs Abschnitte **🔬 Experiment** (zwei Oszillatoren, Gleichtakt, Schwelle, Endlichkeit, Zeitverlauf, Dreier-Kopplung), **🚧 Wo die Annahmen enden** und der Expander
+Weiter unten: sechs Abschnitte **🔬 Experiment** (zwei Oszillatoren, Gleichtakt, Schwelle, Finite-Size-Effekt, Zeitverlauf, Dreier-Kopplung), **🚧 Wo die Annahmen enden** und der Expander
 **📐 Mathematische Formulierung**.
 """
 )
@@ -104,7 +104,7 @@ with st.expander("So funktioniert die Synchronisation", expanded=True):
         """
 1. **Jeder Oszillator hat eine Phase $\\theta_i$ und seine eigene Frequenz $\\omega_i$.** Ohne Kopplung läuft jeder für sich, die Phasen sind gleichmäßig verteilt, $r \\approx 0$.
 2. **Die Kopplung zieht jeden zum Mittelwert aller Phasen:** $\\dot\\theta_i = \\omega_i + K\\,r\\,\\sin(\\psi - \\theta_i)$ mit $r e^{i\\psi} = \\frac1N\\sum_j e^{i\\theta_j}$. Je größer $r$, desto stärker der Zug: eine Rückkopplung.
-3. **Zwei Oszillatoren** verriegeln genau dann, wenn $|\\Delta\\omega| \\le K$ ist (Experiment 1). Bei vielen Oszillatoren verriegeln erst die mit kleinem $|\\omega_i|$, ab $K_c$ ist der Gleichtakt stabil.
+3. **Zwei Oszillatoren** sind genau dann phase-locked, wenn $|\\Delta\\omega| \\le K$ ist (Experiment 1). Bei vielen Oszillatoren sind erst die mit kleinem $|\\omega_i|$ phase-locked, ab $K_c$ ist der Gleichtakt stabil.
 4. **Die Schwelle** folgt aus der Dichte bei null: $K_c = 2/(\\pi g(0))$; darüber löst die Selbstkonsistenz $r = K r \\int \\cos^2\\theta\\, g(K r \\sin\\theta)\\,d\\theta$ den Wert von $r$.
         """
     )
@@ -209,7 +209,7 @@ st.markdown("---")
 
 # --- Experiment 4 --------------------------------------------------------------------------------------------------------------------------
 
-st.subheader("🔬 Experiment 4: Endlichkeit – unter K_c ist r kein Nullwert")
+st.subheader("🔬 Experiment 4: Finite-Size-Effekt – unter K_c ist r kein Nullwert")
 st.caption(f"Lorentz, K = {E.de(C.K_ENDL, 1)} < K_c = 2, Dauer {int(C.T_SIM_ENDL)}; der Punkt ist die Live-Messung (Mittel über {E.LAEUFE} Zufalls-Seeds), die Kurve die vorgerechnete Reihe (5 Zufalls-Seeds, bis N = 16 000).")
 n_endl = st.select_slider("Zahl der Oszillatoren N (live)", options=C.N_ENDL_OPTIONEN, key="n_endl_select")
 with st.spinner("Rechnet die Simulation …"):
@@ -269,7 +269,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Alle mit allen, gleiche Kopplung, N groß** | Mit endlichem N ist r unter $K_c$ kein Nullwert (Ordnung $1/\\sqrt{N}$, Experiment 4); über $K_c$ weicht r bei N = 100 (K = 2,1) im Mittel des Betrags um 2,8 % von der Theorie ab, je nach Zufalls-Seed bis 7,3 %, bei N = 250 um 0,69 % (bis 2,1 %) (Experiment 2, README B2). Auf einem Netz mit wenigen Nachbarn gilt die Formel nicht. | – |
-| **Eine Verteilung der Eigenfrequenzen, symmetrisch und einhöckrig** | Gezeigt sind Lorentz und Gauß. Andere Verteilungen (zweihöckrig) sind nicht gemessen. | – |
+| **Eine Verteilung der Eigenfrequenzen, symmetrisch und unimodal** | Gezeigt sind Lorentz und Gauß. Andere Verteilungen (bimodal) sind nicht gemessen. | – |
 | **Dreier-Kopplung ist ein eigenes Modell** | Die Hysterese bei $K_2 = 3$ ist eine Messung in diesem Modell (Mittelfeld-Form), keine Aussage über die Literatur zur Kopplung höherer Ordnung. | – |
 | **Phasenkreis statt Zustandsgrößen** | Die Schwelle ist stetig (r wächst wie $\\sqrt{K - K_c}$ bei Lorentz); Kipppunkte mit Sattelknoten und Hysterese bei einer Größe sind etwas anderes. | [Kipppunkt (Bifurkation)](https://github.com/sebastian-hanisch/kipppunkt-bifurkation-demo) |
 | **Hopf eines einzelnen Fixpunkts** | Die Instabilität der Gleichverteilung der Phasen hat keinen Gleichgewichtspunkt; das Gegenstück bei einer Größe mit Verzögerung steht in der Demo zur Hopf-Grenze. | [Verzögerung und Hopf-Grenze](https://github.com/sebastian-hanisch/verzoegerung-hopf-demo) |
@@ -316,7 +316,7 @@ with st.expander("📐 Mathematische Formulierung"):
 $$\dot\theta_i = \omega_i + K_1\,r\,\sin(\psi - \theta_i) + K_2\,r^2\,\sin\bigl(2(\psi - \theta_i)\bigr), \qquad z = \frac1N\sum_{j=1}^{N} e^{i\theta_j}.$$
 $K_2 = 0$ ist das gewöhnliche Kuramoto-Modell. Der $K_2$-Term ist die Mittelfeld-Form von $\frac{K_2}{N^2}\sum_{j,k}\sin(\theta_j + \theta_k - 2\theta_i)$ und eine eigene Modellwahl.
 
-**Zwei Oszillatoren.** Mit $\varphi = \theta_1 - \theta_2$ ist $\dot\varphi = \Delta\omega - K\sin\varphi$. Es gibt genau dann einen Fixpunkt, wenn $\lvert\Delta\omega\rvert \le K$ ist, mit $\sin\varphi^* = \Delta\omega/K$ und $r = \cos(\varphi^*/2)$. Sonst wandert $\varphi$ mit der Periode $2\pi/\sqrt{\Delta\omega^2 - K^2}$.
+**Zwei Oszillatoren.** Mit $\varphi = \theta_1 - \theta_2$ ist $\dot\varphi = \Delta\omega - K\sin\varphi$. Es gibt genau dann einen Fixpunkt (die beiden sind phase-locked), wenn $\lvert\Delta\omega\rvert \le K$ ist, mit $\sin\varphi^* = \Delta\omega/K$ und $r = \cos(\varphi^*/2)$. Sonst driftet $\varphi$ mit der Periode $2\pi/\sqrt{\Delta\omega^2 - K^2}$.
 
 **Gleichgewicht für große $N$.** Für $K > K_c = 2/(\pi g(0))$ löst $r > 0$ die Selbstkonsistenz
 $$r = K\,r\int_{-\pi/2}^{\pi/2}\cos^2\theta\; g(K\,r\sin\theta)\,d\theta .$$

@@ -70,12 +70,12 @@ def analyse_zwei(dw: float, k: float) -> Zwei:
 
 
 def verdict_zwei(z: Zwei) -> tuple[str, str]:
-    """Verdikt Experiment 1: verriegelt genau für |Δω| ≤ K (dann φ* und r = cos(φ*/2)), sonst wandernd mit der Periode 2π/√(Δω² − K²)."""
+    """Verdikt Experiment 1: phase-locked genau für |Δω| ≤ K (dann φ* und r = cos(φ*/2)), sonst driftend mit der Periode 2π/√(Δω² − K²)."""
     if z.verriegelt:
-        return "success", (f"|Δω| = {de(abs(z.dw), 2)} ≤ K = {de(z.k, 2)}: verriegelt bei φ* = {de(z.phi_stern, 4)} rad ({de(z.phi_stern / math.pi, 3)}·π), "
+        return "success", (f"|Δω| = {de(abs(z.dw), 2)} ≤ K = {de(z.k, 2)}: phase-locked bei φ* = {de(z.phi_stern, 4)} rad ({de(z.phi_stern / math.pi, 3)}·π), "
                            f"r = cos(φ*/2) = {de(z.r_stern, 3)}.")
     gem = f" (Integration: {de(z.periode_gemessen, 3)})" if math.isfinite(z.periode_gemessen) else ""
-    return "warning", (f"|Δω| = {de(abs(z.dw), 2)} > K = {de(z.k, 2)}: wandernd, nicht verriegelt; Periode von φ = 2π/√(Δω² − K²) = {de(z.periode_formel, 3)}{gem}, "
+    return "warning", (f"|Δω| = {de(abs(z.dw), 2)} > K = {de(z.k, 2)}: driftend, nicht phase-locked; Periode von φ = 2π/√(Δω² − K²) = {de(z.periode_formel, 3)}{gem}, "
                        "r schwankt zwischen 0 und 1.")
 
 
