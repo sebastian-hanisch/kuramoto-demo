@@ -3,8 +3,8 @@
 Modell:  theta_i' = omega_i + K1 R sin(psi - theta_i) + K2 R^2 sin(2 (psi - theta_i)),   R e^{i psi} = z = (1/N) sum_j e^{i theta_j}.
 
 * K2 = 0 ist das gewöhnliche Kuramoto-Modell mit Kopplung K1/N je Paar (Konvention: K/N, nicht K).
-* Der K2-Term ist die Mittelfeld-Form von (K2/N^2) sum_{j,k} sin(theta_j + theta_k - 2 theta_i); das ist eine **eigene Modellwahl nach Art der Dreier-Kopplung**,
-  keine gelesene Quelle (`tests/test_oracle_kuramoto.py` prüft die Mittelfeld-Form gegen die Doppelsumme).
+* Der K2-Term ist die Mittelfeld-Form von (K2/N^2) sum_{j,k} sin(theta_j + theta_k - 2 theta_i); das ist eine **eigene Modellwahl nach Art der Dreier-Kopplung**
+  (`tests/test_oracle_kuramoto.py` prüft die Mittelfeld-Form gegen die Doppelsumme; Skardal und Arenas, arXiv:1909.08057, verwenden sin(2 theta_j - theta_k - theta_i)).
 * Eigenfrequenzen sind deterministische Quantile (Lorentz mit Breite 1, Gauß mit Standardabweichung 1); der Zufall steckt nur in den Startphasen (SplitMix64).
 * Heun-Verfahren; die Geschwindigkeit nutzt Y cos(theta) - X sin(theta) mit z = X + i Y statt Im(z e^{-i theta}), und für K2 die Doppelwinkel-Formeln, damit je Stufe nur ein Sinus
   und ein Kosinus berechnet werden müssen."""

@@ -274,7 +274,7 @@ def analyse_dreier(k2: float, seed: int) -> Dreier:
 
 def verdict_dreier(d: Dreier) -> tuple[str, str]:
     """Verdikt Experiment 6 (eigenes Modell): Sprung beim Hinaufdrehen und Rückweg; Hysterese, wenn der Rückweg unter dem Sprung bleibt (Gitter 0,25 in K₁)."""
-    modell = "Eigene Modellwahl nach Art der Dreier-Kopplung, keine gelesene Quelle."
+    modell = "Eigene Modellwahl nach Art der Dreier-Kopplung."
     gitter = f"Gitter 0,25 in K₁, Schrittzeit {C.RAMPE_T_STEP_DREI}, N = {d.n}"
     if not math.isfinite(d.sprung_hinauf):
         if math.isfinite(d.bleibt_bis):

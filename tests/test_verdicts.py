@@ -113,7 +113,7 @@ def _d(k2, hoch, runter):
 def test_verdikt_dreier_hysterese_keine_hysterese_und_schwelle():
     kind, text = E.verdict_dreier(_d(3.0, (0.0, 0.0, 0.0, 0.7), (0.0, 0.6, 0.65, 0.7)))
     assert kind == "warning" and "K₂ = 3,00: hinauf springt r über 0,2 bei K₁ = 1,50, der Rückweg bleibt bis K₁ = 0,50 darüber: Hysterese (Gitter 0,25 in K₁" in text
-    assert "Eigene Modellwahl nach Art der Dreier-Kopplung, keine gelesene Quelle." in text
+    assert "Eigene Modellwahl nach Art der Dreier-Kopplung." in text
     kind, text = E.verdict_dreier(_d(0.0, (0.0, 0.0, 0.0, 0.7), (0.0, 0.0, 0.0, 0.7)))
     assert kind == "success" and "hinauf über 0,2 ab K₁ = 1,50, der Rückweg endet bei K₁ = 1,50: keine Hysterese" in text
 

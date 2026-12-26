@@ -16,7 +16,7 @@ $$\dot\theta_i = \omega_i + K_1\,r\,\sin(\psi - \theta_i) + K_2\,r^2\,\sin\bigl(
 * **Zwei Oszillatoren:** mit $\varphi = \theta_1 - \theta_2$ ist $\dot\varphi = \Delta\omega - K\sin\varphi$; phase-locked genau für $|\Delta\omega| \le K$.
 * **Selbstkonsistenz** für große $N$: $r = K r \int \cos^2\theta\; g(K r \sin\theta)\,d\theta$ (positive Lösung).
 * **Ott–Antonsen (nur Lorentz):** $s = r^2$, $s^* = 1 - 2/K$, $a = K/2 - 1$, $s(t) = s^*/(1 + (s^*/s_0 - 1)e^{-2at})$ (die Tests prüfen die Lösung gegen ihre Differenzialgleichung).
-* **Dreier-Kopplung (Tab):** der $K_2$-Term ist die Mittelfeld-Form von $\frac{K_2}{N^2}\sum_{j,k}\sin(\theta_j + \theta_k - 2\theta_i)$. **Eigene Modellwahl nach Art der Dreier-Kopplung, keine gelesene Quelle** (Literatur zur Kopplung höherer Ordnung und „explosive Übergänge“ wurden nicht gelesen und sind nicht zitiert).
+* **Dreier-Kopplung (Tab):** der $K_2$-Term ist die Mittelfeld-Form von $\frac{K_2}{N^2}\sum_{j,k}\sin(\theta_j + \theta_k - 2\theta_i)$. **Eigene Modellwahl nach Art der Dreier-Kopplung.** Skardal und Arenas (siehe Literatur) verwenden für Dreiergruppen eine andere Form, $\sin(2\theta_j - \theta_k - \theta_i)$; ihre Messwerte lassen sich mit denen hier nicht vergleichen.
 
 Alle Aussagen gelten **in diesem Modell** (alle mit allen, Kopplung $K/N$, $N$ Quantile der Verteilung, Heun mit $dt = 0{,}05$).
 
@@ -25,7 +25,7 @@ Alle Aussagen gelten **in diesem Modell** (alle mit allen, Kopplung $K/N$, $N$ Q
 * **Heun-Verfahren** mit $dt = 0{,}05$ (Zeitverlauf: 0,02). Die Vormessung rechnete mit Euler und $dt = 0{,}02$; der Vergleich beider Verfahren ist B6 und ändert eine Aussage der Vormessung.
 * **r** ist das Mittel über die zweite Hälfte eines Laufs der Dauer 200 und, in der App, über 3 Zufalls-Seeds (der gewählte und die zwei folgenden).
 * **Theorie:** Lorentz geschlossen; Gauß über die Selbstkonsistenz (Gauß-Legendre mit 96 Stützstellen und Bisektion; das Orakel ist `scipy.integrate.quad` mit `brentq`).
-* **Rampe (Experiment 3 und 6):** $K$ wird schrittweise geändert, der Zustand wird mitgenommen; $r$ am Ende eines Schritts ist das Mittel über das letzte Fünftel der Schrittzeit. Live mit $N = 500$ (Gitter 0,25 in $K$), vorgerechnet mit $N = 2000$ (Gitter 0,05).
+* **Rampe (Experiment 3 und 6):** $K$ wird schrittweise geändert, der Zustand wird mitgenommen; $r$ am Ende eines Schritts ist das Mittel über das letzte Fünftel der Schrittzeit. Live mit $N = 500$ (Gitter 0,25 in $K$), vorgerechnet mit $N = 2000$ (Gitter 0,05 bis $K = 3$, darüber 0,25 bis 6).
 * **Vorgerechnet** (nicht live): $r$ gegen $N$ bei $K = 1$ bis $N = 16\,000$ und die Rampen der Dreier-Kopplung; `tools/vorrechnen.py` (etwa 6 Minuten) schreibt `kur_vorgerechnet.json`, die App kennzeichnet beide Reihen als vorgerechnet.
 * **Rechengeschwindigkeit:** je Heun-Stufe ein Sinus und ein Kosinus (die Geschwindigkeit steht als $Y\cos\theta - X\sin\theta$ mit $z = X + iY$); die App zeigt die gemessene Rechenzeit jeder Live-Messung selbst an.
 
@@ -43,7 +43,7 @@ Zahl → Test: die Tests stehen in `tests/test_claims.py` (Band oder Zählung), 
 | B6 | Euler gegen Heun nahe der Schwelle | K = 2,1, N = 4000, Zufalls-Seed 1: **Euler** mit dt = 0,02 und Dauer 300 gibt r = 0,200, Euler mit dt = 0,05 gibt 0,167, **Heun** mit dt = 0,05 gibt 0,218 gegen die Theorie 0,218 (3 von 3 Zufalls-Seeds innerhalb 0,002). | `test_b5_*` |
 | B7 | Schwelle auf der Rampe | N = 500, Gitter 0,25, Schrittzeit 30, 3 Zufalls-Seeds: der erste K-Wert mit r > 0,1 ist bei Lorentz 2,00 (3 von 3; $K_c$ = 2) und bei Gauß 1,75 (3 von 3; $K_c$ = 1,596). Bei den Zufalls-Seeds 1 bis 10 ist er bei Lorentz in 7 von 10 Läufen 2,00 (sonst 2,25) und bei Gauß in 4 von 10 Läufen 1,75 (sonst 0,75 bis 1,50). Das ist eine Gitterangabe, kein Schwellenwert. | `test_b6_*` |
 | B8 | Zeitverlauf (K = 3, r₀ = 0,05) | Geschlossene Lösung r(t) = 0,050; 0,133; 0,312; 0,501; 0,565; 0,576 bei t = 0, 2, …, 10. Faktor Simulation/Theorie, N = 4000, 20 Zufalls-Seeds: bei t = 2 im Mittel 1,04, Streuung 0,31, Spanne 0,60 bis 1,65; t = 4: 0,57 bis 1,46; t = 6: 0,71 bis 1,10; t = 8: 0,92 bis 1,02; t = 10: 0,98 bis 1,01. N = 40 000, 5 Zufalls-Seeds: t = 2: 0,89 bis 1,16; t = 4: 0,88 bis 1,11; t = 6: 0,95 bis 1,03; t = 8: 1,00 bis 1,01; t = 10: 1,00. | `test_b7_*` |
-| B9 | Dreier-Kopplung (vorgerechnet) | N = 2000, Lorentz, Schrittzeit 100, K₁-Gitter 0,05 (bis 3), 2 Zufalls-Seeds. **Sprung hinauf** (erster K₁ mit r > 0,2): in 10 von 10 Läufen (K₂ = 0,5; 1; 2; 3; 4) zwischen 1,90 und 2,05; bei K₂ = 0 bei 2,10. **Rückweg bleibt über 0,2 bis** K₁ = 2,10 (K₂ = 0), 1,95 (0,5), 1,80 (1), 1,30 (2), 0,65 (3), 0,15 (4), je Zufalls-Seed gleich. Die Breite der Hysterese (Sprung minus Rückweg) wächst mit K₂ in 5 von 5 Schritten. Bei K₂ = 3 bricht der Rückweg zwischen K₁ = 0,65 (r > 0,5) und 0,60 (r < 0,05) zusammen. Bei K₂ = 0 folgt r der Formel √(1 − 2/K₁) ab 2,25 in allen 28 Gitterpunkten je Seed auf 0,003, hinauf und hinunter. | `test_b8_*` |
+| B9 | Dreier-Kopplung (vorgerechnet) | N = 2000, Lorentz, Schrittzeit 100, K₁-Gitter in Schritten von 0,05 bis 3 und von 0,25 darüber bis 6, 2 Zufalls-Seeds. **Sprung hinauf** (erster K₁ mit r > 0,2): in 10 von 10 Läufen (K₂ = 0,5; 1; 2; 3; 4) zwischen 1,90 und 2,05; bei K₂ = 0 bei 2,10. **Rückweg bleibt über 0,2 bis** K₁ = 2,10 (K₂ = 0), 1,95 (0,5), 1,80 (1), 1,30 (2), 0,65 (3), 0,15 (4), je Zufalls-Seed gleich. Die Breite der Hysterese (Sprung minus Rückweg) wächst mit K₂ in 5 von 5 Schritten. Bei K₂ = 3 bricht der Rückweg zwischen K₁ = 0,65 (r > 0,5) und 0,60 (r < 0,05) zusammen. Bei K₂ = 0 folgt r der Formel √(1 − 2/K₁) ab 2,25 in allen 28 Gitterpunkten je Seed auf 0,003, hinauf und hinunter. | `test_b8_*` |
 | B10 | Dreier-Kopplung live | N = 500, Gitter 0,25, Schrittzeit 40, 3 Zufalls-Seeds: bei K₂ = 3 springt r über 0,2 bei K₁ = 2,00, der Rückweg bleibt bis 0,75 (3 von 3 bei den Zufalls-Seeds 1 bis 3). Bei den Zufalls-Seeds 1 bis 10 springt r in 6 von 10 Läufen bei K₁ = 2,00 und in 4 von 10 schon bei 1,75 (unter $K_c$, so auch bei der Voreinstellung der App, Zufalls-Seed 35); der Rückweg bleibt in 10 von 10 Läufen bis 0,75. | `test_b8_live_*` |
 | B11 | Gegenproben der Dreier-Kopplung | Mittelfeld-Form gegen Doppelsumme (N = 6, Zufallsphasen): 1e-12; Eigenwerte der Jacobi-Matrix am Gleichlauf (N = 6, ω = 0): 0 und −(K₁ + 2K₂) auf 1e-4; Wachstumsrate der Gleichverteilung bei K₁ = 1,3 gleich 0,650 (Soll K₁/2); bei K₁ = −1, K₂ = 2 sind Gleichlauf (r > 0,999) und Gleichverteilung (r < 0,001) beide stabil, bei K₂ = 0,3 zerfällt der Gleichlauf. | `test_b9_*`, Orakel |
 
@@ -103,8 +103,14 @@ Zahl → Test: die Tests stehen in `tests/test_claims.py` (Band oder Zählung), 
 
 * **PDF-Export** (die Demo ist ein Experimentierfeld ohne einzelnes Ergebnisblatt).
 * **Netzwerke statt „alle mit allen“** und andere Kopplungen (Phasenverschiebung nach Sakaguchi, Rauschen): andere Modelle.
-* **Ott–Antonsen-Reduktion der zweiten Harmonischen** und ein Literaturvergleich zur Kopplung höherer Ordnung (Quellen nicht gelesen).
+* **Ott–Antonsen-Reduktion der zweiten Harmonischen** und ein Zahlenvergleich mit der Literatur zur Kopplung höherer Ordnung.
 * **Bimodale Frequenzverteilungen** und eine Messung von r·√N über N = 16 000 hinaus.
+
+## Literatur
+
+* F. A. Rodrigues, T. K. DM. Peron, P. Ji, J. Kurths: [The Kuramoto model in complex networks](https://arxiv.org/abs/1511.07139), Physics Reports 610, 2016 (gelesen: Abschnitt 2 der arXiv-Fassung): Kuramoto-Modell, Ordnungsparameter, Selbstkonsistenz und die Schwelle $2/(\pi g(0))$ für symmetrische, eingipflige Dichten und große $N$. Die Arbeiten von Kuramoto selbst werden nach dieser Übersicht zitiert.
+* E. Ott, T. M. Antonsen: [Low dimensional behavior of large systems of globally coupled oscillators](https://arxiv.org/abs/0806.0004), Chaos 18, 037113, 2008 (gelesen: arXiv-Fassung): die Reduktion und die geschlossene Zeitlösung für die Lorentz-Verteilung.
+* P. S. Skardal, A. Arenas: [Higher-order interactions in complex networks of phase oscillators promote abrupt synchronization switching](https://arxiv.org/abs/1909.08057), arXiv:1909.08057 (gelesen: arXiv-Fassung): Kopplungen aus Dreier- und Vierergruppen mit sprunghaften Übergängen und Hysterese, in anderer Form als hier.
 
 ## Lokal ausführen
 

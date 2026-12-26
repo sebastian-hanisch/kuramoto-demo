@@ -243,7 +243,7 @@ st.markdown("---")
 
 st.subheader("🔬 Experiment 6: Tab Dreier-Kopplung (eigenes Modell)")
 st.caption("$\\dot\\theta_i = \\omega_i + K_1 R\\sin(\\psi - \\theta_i) + K_2 R^2\\sin(2(\\psi - \\theta_i))$: der $K_2$-Term ist die Mittelfeld-Form der Dreier-Summe "
-           "$\\frac{K_2}{N^2}\\sum_{j,k}\\sin(\\theta_j + \\theta_k - 2\\theta_i)$. **Eigene Modellwahl nach Art der Dreier-Kopplung, keine gelesene Quelle.** "
+           "$\\frac{K_2}{N^2}\\sum_{j,k}\\sin(\\theta_j + \\theta_k - 2\\theta_i)$. **Eigene Modellwahl nach Art der Dreier-Kopplung**; Skardal und Arenas ([arXiv:1909.08057](https://arxiv.org/abs/1909.08057)) verwenden für Dreiergruppen eine andere Form, $\\sin(2\\theta_j - \\theta_k - \\theta_i)$. "
            f"Lorentz (Breite 1); live: {C.RAMPE_N} Oszillatoren, K₁ von 0 bis 6 in Schritten von 0,25, Schrittzeit {C.RAMPE_T_STEP_DREI}, hinauf und danach hinunter.")
 k2 = st.slider("Dreier-Kopplung K₂", *bounds("k2_slider"), step=C.K2_STEP, key="k2_slider", format="%.2f")
 with st.spinner("Rechnet die Rampen hinauf und hinunter …"):
@@ -252,10 +252,10 @@ voraus_dreier = E.dreier_vorgerechnet(vorausberechnet, float(k2))
 st.plotly_chart(build_dreier(dr, voraus_dreier), width="stretch", key="dreier_chart")
 kind, text = E.verdict_dreier(dr)
 getattr(st, kind)(text)
-st.caption(f"Rechenzeit dieser Messung beim ersten Aufruf: {E.de(dr.rechenzeit, 2)} s. Gegenproben (gleiche Oszillatoren, ω = 0): Der Gleichlauf klingt mit der Rate K₁ + 2K₂ ab "
-           "(stabil für K₁ + 2K₂ > 0), die Gleichverteilung wächst mit der Rate K₁/2 (stabil für K₁ < 0).")
+st.caption(f"Rechenzeit dieser Messung beim ersten Aufruf: {E.de(dr.rechenzeit, 2)} s. Gegenproben (gleiche Oszillatoren, ω = 0): Kleine Abweichungen vom Gleichlauf klingen mit der Rate K₁ + 2K₂ ab "
+           "(stabil für K₁ + 2K₂ > 0), kleine Abweichungen von der Gleichverteilung wachsen mit der Rate K₁/2 (stabil für K₁ < 0).")
 if voraus_dreier is not None:
-    st.caption("**Vorgerechnet** (gepunktet, N = 2000, Schrittzeit 100, K₁-Gitter 0,05 bis K₁ = 3, Mittel über 2 Zufalls-Seeds) liegt zu diesem K₂ hinter den Live-Linien.")
+    st.caption("**Vorgerechnet** (gepunktet, N = 2000, Schrittzeit 100, K₁-Gitter in Schritten von 0,05 bis 3 und von 0,25 darüber bis 6, Mittel über 2 Zufalls-Seeds) liegt zu diesem K₂ hinter den Live-Linien.")
 else:
     st.caption("Zu diesem K₂ gibt es keine vorgerechnete Reihe (vorgerechnet: K₂ = 0; 0,5; 1; 2; 3; 4).")
 
